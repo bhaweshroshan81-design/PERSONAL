@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix | To My Love</title>
+    <style>
+        /* Netflix style global resets */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: #141414; /* Deep Netflix black */
+            color: #fff;
+            min-height: 100vh;
+            min-height: 100svh;
+            overflow-x: hidden;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            position: relative;
+        }
+
+        /* Top Navigation Bar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 4%;
+            box-sizing: border-box;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            color: #E50914; /* Netflix Red */
+            font-size: 2.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .container {
+            width: 100%;
+            min-height: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* Netflix Hero Billboard Section */
+        .hero-banner {
+            position: relative;
+            width: 100%;
+            min-height: 70vh;
+            height: auto;
+            padding-top: 6rem;
+            padding-bottom: 3rem;
+            box-sizing: border-box;
+            background: linear-gradient(to bottom, rgba(20,20,20,0) 60%, rgba(20,20,20,1) 100%), 
+                        url('IMG-20260626-WA0035.jpg.jpeg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            align-items: flex-end;
+            padding: 0 4% 3rem 4%;
+            box-sizing: border-box;
+        }
+        .hero-content {
+            max-width: 600px;
+            z-index: 10;
+            text-align: center;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 0 0 0.5rem 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+        .hero-tagline {
+            font-size: 1.2rem;
+            margin: 0 0 1.5rem 0;
+            color: #cccccc;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* Proposal Primary Call to Action Button */
+        .play-btn {
+            background-color: #fff;
+            color: #000;
+            border: none;
+            padding: 0.8rem 2.3rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.2s ease, transform 0.2s;
+        }
+        .play-btn:hover {
+            background-color: rgba(255, 255, 255, 0.75);
+            transform: scale(1.03);
+        }
+
+        /* Netflix Video Row Section */
+        .row-section {
+            padding: 0 4% 4rem 4%;
+            background-color: #141414;
+            text-align: left;
+        }
+        .row-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #e5e5e5;
+        }
+        .video-row {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto; /* Enables horizontal swipe/scroll layout */
+            padding: 10px 0;
+            scrollbar-width: none; /* Hides scrollbar on Firefox */
+        }
+        .video-row::-webkit-scrollbar {
+            display: none; /* Hides scrollbar on Chrome/Safari */
+        }
+        
+        /* Netflix Thumbnail Cards */
+        .box {
+            flex: 0 0 240px; /* Forces boxes into a true horizontal row */
+            height: 135px; /* 16:9 ratio style layout */
+            background: #2f2f2f;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+        .box .overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0,0,0,0.2);
+            color: white;
+            font-weight: bold;
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+        /* Netflix card hover zoom effect */
+        .box:hover {
+            transform: scale(1.08);
+            z-index: 20;
+            border-color: #E50914;
+        }
+
+        /* PROPOSAL INTERFACE STYLE RULES */
+        .proposal-container {
+            max-width: 600px;
+            margin: auto;
+            padding: 2rem;
+            z-index: 10;
+        }
+        .proposal-title {
+            font-size: 3rem;
+            color: #E50914;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+        .error {
+            color: #ff4d4d;
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: none;
+            font-weight: bold;
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .choice-btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.4rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+        #yesBtn {
+            background-color: #E50914;
+            color: white;
+        }
+        #yesBtn:hover {
+            background-color: #b80710;
+            transform: scale(1.05);
+        }
+        #noBtn {
+            background-color: #333;
+            color: white;
+        }
+        #noBtn:hover {
+            background-color: #444;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .success-text {
+            font-size: 2.2rem;
+            color: #fff;
+            margin-top: 2rem;
+            font-weight: bold;
+            text-shadow: 0 0 10px #E50914;
+        }
+        
+        /* Floating Canvas Hearts */
+        .heart {
+            position: absolute;
+            color: #E50914;
+            font-size: 1.5rem;
+            opacity: 0.8;
+            animation: floatUp 4s linear forwards;
+            pointer-events: none;
+            z-index: 1;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY TOP BRAND BAR -->
+    <div class="navbar">
+        <div class="logo">Loveflix</div>
+    </div>
+
+    <!-- MAIN ACTION LAYER -->
+    <div class="container">
+        
+        <!-- NETFLIX BILLBOARD HOME VIEW -->
+        <div id="welcomePage" style="display: contents;">
+            <!-- Main Top Picture (Banner Aspect Layout) -->
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h1 class="hero-title">Our Story</h1>
+                    <p class="hero-tagline">The most beautiful season of my life begins and ends with you.</p>
+                    <button id="proposalBtn" class="play-btn" type="button">
+                        ▶ Play Proposal
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Video Row Carousel Layout -->
+            <div class="row-section">
+                <div class="row-title">Continue Watching Messages For You</div>
+                <div class="video-row">
+                    <div class="box" onclick="startAudio(); openVideo('VID-20260626-WA0007.mp4')">
+                        <video src="VID-20260626-WA0007.mp4" muted loop playsinline preload="metadata"></video>
+                        <div class="overlay">Video 1</div>
+                    </div>
+                    <div class="box" onclick="startAudio(); openVideo('VID-20260626-WA0056.mp4')">
+                        <video src="VID-20260626-WA0056.mp4" muted loop playsinline preload="metadata"></video>
+                        <div class="overlay">Video 2</div>
+                    </div>
+                    <div class="box" onclick="startAudio(); openVideo('VID-20260626-WA0057.mp4')">
+                        <video src="VID-20260626-WA0057.mp4" muted loop playsinline preload="metadata"></video>
+                        <div class="overlay">Video 3</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- HIDDEN TARGET PROPOSAL LAYER -->
+        <div id="proposalPage" class="proposal-container hidden">
+            <h1 class="proposal-title" id="question">Will you marry me? ❤️</h1>
+            <div id="errorMsg" class="error">❌ Think twice, my love...</div>
+            
+            <div class="buttons">
+                <button id="yesBtn" class="choice-btn">Yes</button>
+                <button id="noBtn" class="choice-btn">No</button>
+            </div>
+            <div id="successContainer"></div>
+        </div>
+
+    </div>
+
+    <audio id="bgAudio" loop preload="auto" style="display:none;"></audio>
+
+    <script>
+        let noClicks = 0;
+        let audioStarted = false;
+        let heartInterval;
+        
+        const welcomePage = document.getElementById('welcomePage');
+        const proposalPage = document.getElementById('proposalPage');
+        const proposalBtn = document.getElementById('proposalBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const errorMsg = document.getElementById('errorMsg');
+        const question = document.getElementById('question');
+        const successContainer = document.getElementById('successContainer');
+        const bgAudio = document.getElementById('bgAudio');
+
+        function startAudio() {
+            if (audioStarted) return;
+
+            bgAudio.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3';
+            bgAudio.volume = 0.25;
+            const playPromise = bgAudio.play();
+
+            if (playPromise && typeof playPromise.then === 'function') {
+                playPromise.then(() => {
+                    audioStarted = true;
+                }).catch(() => {
+                    audioStarted = false;
+                });
+            } else {
+                audioStarted = true;
+            }
+        }
+
+        function openVideo(fileName) {
+            const videoUrl = window.location.href.replace(/index\.html$/, '') + fileName;
+            window.open(videoUrl, '_blank');
+        }
+
+        window.addEventListener('load', () => {
+            setTimeout(startAudio, 300);
+        });
+        document.addEventListener('pointerdown', startAudio, { once: true });
+        document.addEventListener('keydown', startAudio, { once: true });
+
+        function goToProposal() {
+            startAudio();
+            window.location.assign('proposal.html');
+        }
+
+        proposalBtn.addEventListener('click', goToProposal);
+
+        yesBtn.addEventListener('click', () => {
+            startAudio();
+            question.textContent = 'Thank you for choosing me, my love 💍';
+            errorMsg.style.display = 'none';
+            yesBtn.style.display = 'none';
+            noBtn.style.display = 'none';
+            successContainer.innerHTML = "<p class='success-text'>We will get married soon ❤️</p>";
+            heartInterval = setInterval(createHeart, 300);
+        });
+
+        noBtn.addEventListener('click', () => {
+            startAudio();
+            noClicks++;
+
+            if (noClicks === 1) {
+                errorMsg.style.display = 'block';
+                errorMsg.textContent = '❌ Wait, think twice, my love...';
+            } else if (noClicks === 2) {
+                errorMsg.textContent = '❌ Are you absolutely sure? 🥺';
+            } else if (noClicks >= 3) {
+                noBtn.textContent = 'Yes';
+                errorMsg.textContent = '❌ Choice disabled. You love me too much!';
+                noBtn.replaceWith(noBtn.cloneNode(true));
+                const newNoBtn = document.getElementById('noBtn');
+                newNoBtn.addEventListener('click', () => {
+                    question.textContent = 'Thank you for choosing me, my love 💍';
+                    errorMsg.style.display = 'none';
+                    yesBtn.style.display = 'none';
+                    newNoBtn.style.display = 'none';
+                    successContainer.innerHTML = "<p class='success-text'>We will get married soon ❤️</p>";
+                    heartInterval = setInterval(createHeart, 300);
+                });
+            }
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 1.5 + 1) + 'rem';
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
